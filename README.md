@@ -107,14 +107,15 @@ npm test                  # 17 domain tests; no project dependencies
 
 ## AI tools used and extent of AI assistance (disclosure)
 
-| Item | Disclosure |
+| Tool | What I used it for |
 |---|---|
-| **Claude** | Explored the guest journey and product requirements, compared design and implementation approaches, and supported research and drafting. |
-| **Antigravity** | Helped explore and shape the visual interface and interaction ideas through rapid prototyping and review. |
-| **Codex** | Worked with the project files to implement and refine features, investigate issues, update project documentation, and prepare the repository for GitHub. |
-| **My role** | Set the assessment goals and product direction, chose which ideas to keep, reviewed and integrated the work, and ran the project and its checks. The experience, decisions and final sign-off are mine. |
-| **Extent** | AI tools contributed substantially across research, design exploration and implementation. I reviewed the output and made the product choices; I am continuing to build my understanding of the code so I can explain the implementation clearly. |
+| **Claude Code** | Helped draft and redesign the front end and UI, and supported research, tests and assessment documents. |
+| **OpenAI Codex** | Helped refine the booking journey, add motion and transitions, investigate implementation issues, update the README and publish the source repository. |
+| **Google Antigravity** | Helped explore the UI and review the prototype in a browser, including the guest journey and page interactions. |
+| **Grok and Consensus** | Supplied research leads in the research pack. I treated them as leads and used claims only when I could connect them to a cited source. |
 
-### My contribution
+**Extent:** Substantial. AI tools wrote much of the first-draft code, UI and research text.
 
-I redesigned the front end as a calmer, photo-led booking experience and made total-price transparency a core product decision. I added occupancy rules, meal plans and flexible or non-refundable rate choices to the existing availability, pricing, extension and messaging logic. I tested the booking flow in the browser at desktop and phone widths, ran the 17 domain tests, and fixed issues found during that review. AI tools contributed substantially to early code, design and research drafts; I reviewed and selected the direction and changes for this prototype. I am continuing to study the implementation so I can distinguish the changes I made and verified from parts I have not yet reviewed in depth.
+**What I did myself:** I chose the calmer, photo-led design direction and made total-price transparency a core product decision. I decided the booking flow and which features to keep. I tested the full booking journey in the browser at desktop and phone widths, ran the 17 domain tests, selected the fixes, and rejected or changed output that did not fit.
+
+**What I am still studying:** Parts of the pricing and inventory logic. I can explain the booking flow, the price calculation and the technical design, and I will say openly where I have not reviewed a part in depth.
