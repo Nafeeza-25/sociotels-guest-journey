@@ -2,6 +2,9 @@ node_modules/
 .DS_Store
 *.log
 docs/*.pdf
+# Private preparation notes; keep them local.
+docs/06-stage2-demo-script.md
+docs/06-stage2-prep-notes.md
 
 .claude/
 
