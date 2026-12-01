@@ -5,7 +5,7 @@
  * Demo rules (placeholders a property owner would configure):
  *   - Weekly rate:  7+ nights  → 8% off the room charge
  *   - Monthly rate: 28+ nights → 20% off the room charge
- *   - GST: 12% (demo)
+ *   - GST: 12% demo placeholder; production tax rules must be configured and verified per property.
  *   - Optional 30% deposit, balance at check-in
  */
 

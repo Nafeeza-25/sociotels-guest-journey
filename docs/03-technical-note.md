@@ -14,7 +14,7 @@ Prices are all-in with taxes, show a ₹0 booking-fee line, and optional extras 
 
 The 43 licensed Unsplash photos in `assets/photos/` are representative stock imagery, not photos of the real properties. Reviewer identities are initials. See `ATTRIBUTIONS.md`; replace stock images with property-owned photos before a real launch. The app states that imagery is representative.
 
-The 17 engine unit tests pass. No screen-reader audit or automated browser tests were run. Run the prototype locally with `npm start`; the server sets no-cache headers. Demo Guide contains the walkthrough, test payment details and reset control. Payments, emails and channel sync remain simulated; map and fonts need internet.
+The 18 engine unit tests pass. No screen-reader audit or automated browser tests were run. Run the prototype locally with `npm start`; the server sets no-cache headers. Demo Guide contains the walkthrough, test payment details and reset control. Payments, emails and channel sync remain simulated; map and fonts need internet.
 
 | | Prototype (submitted) | Proposed production system |
 |---|---|---|
@@ -140,4 +140,4 @@ Next in line: installable PWA and then a native mobile app; dynamic pricing sugg
 
 - Direct bookings and a channel manager can share one inventory source.
 - The first release targets web and mobile web, not a native app.
-- GST is shown at 12% as a demo placeholder; the PIB says rooms up to ₹7,500/night are taxed at 5% without input tax credit from 22 Sep 2025 ([official PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2167151&lang=2&reg=48)). Confirm each property's treatment with a tax professional. Sociotels must also decide who collects guest payments and pays properties.
+- The prototype's 12% GST line is a demo placeholder, not a current-rate claim. For accommodation at or below ₹7,500 per unit per day, the current rate is 5% without input tax credit; it took effect 22 Sep 2025 ([official PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2167151&lang=2&reg=48)). Confirm each property's GST treatment and payment ownership before launch.

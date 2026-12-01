@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { addDays, nightsBetween, eachNight } from '../src/core/dates.js';
 import { PROPERTIES, EXTRAS, VOUCHERS, getProperty } from '../src/data/catalog.js';
 import { createInventory } from '../src/domain/inventory.js';
-import { quote, stayNudge, tierFor, effectiveNightly } from '../src/domain/pricing.js';
+import { quote, stayNudge, tierFor, effectiveNightly, TAX_RATE } from '../src/domain/pricing.js';
 import { parseTrip, matchesDest } from '../src/domain/intent.js';
 import { fitFor } from '../src/domain/fit.js';
 import { extensionOptions, applyExtension, statusOf, nextAction } from '../src/domain/bookings.js';
@@ -13,6 +13,7 @@ import { unitInfo, unitIds } from '../src/domain/units.js';
 import { eventsDuring } from '../src/domain/community.js';
 import { html, raw } from '../src/core/html.js';
 import { unitsNeeded, defaultSplit, checkSplit } from '../src/domain/occupancy.js';
+import { holdIsActiveForDraft, holdSelectionFor } from '../src/domain/holds.js';
 
 const TODAY = '2026-11-29';
 const natura = getProperty('natura');
@@ -69,10 +70,11 @@ test('pricing: weekly and monthly tiers, extras, voucher, tax', () => {
   assert.equal(tierFor(30).pct, 20);
   const dorm = natura.rooms[0]; // 650/night
   const q = quote({ room: dorm, units: 1, nights: 7, guests: 1, meal: 'breakfast', voucher: 'welcome10', catalog, allowedExtras: natura.extras });
-  // 4550 - 8% (364) = 4186; breakfast 7*150 = 1050; voucher 10% of 4186 = 419; taxable 4817; tax 578
+  // 4550 - 8% (364) = 4186; breakfast 7*150 = 1050; voucher 10% of 4186 = 419; taxable 4817
   assert.equal(q.lines[0].amount, 4550);
   assert.equal(q.savings, 364 + 419);
-  assert.equal(q.total, 4817 + Math.round(4817 * 0.12));
+  assert.equal(q.tax, Math.round(4817 * TAX_RATE));
+  assert.equal(q.total, 4817 + Math.round(4817 * TAX_RATE));
   assert.equal(q.deposit, Math.round(q.total * 0.3));
 });
 
@@ -170,10 +172,10 @@ test('pricing: non-refundable rate is 10% off the room charge only', () => {
   const dorm = natura.rooms[0];
   const flex = quote({ room: dorm, units: 1, nights: 2, catalog });
   const saver = quote({ room: dorm, units: 1, nights: 2, rate: 'saver', catalog });
-  assert.equal(flex.total - saver.total, Math.round(Math.round(1300 * 0.1) * 1.12));
+  assert.equal(flex.total - saver.total, 130 + Math.round(1300 * TAX_RATE) - Math.round(1170 * TAX_RATE));
   assert.equal(saver.plan.refundable, false);
   const meal = quote({ room: dorm, units: 1, nights: 2, guests: 1, meal: 'breakfast', catalog });
-  assert.equal(meal.total - flex.total, Math.round(300 * 1.12));
+  assert.equal(meal.total - flex.total, Math.round(300 * (1 + TAX_RATE)));
 });
 
 test('occupancy: dorms are adults-only, private rooms respect sleeps and need an adult each', () => {
@@ -185,4 +187,19 @@ test('occupancy: dorms are adults-only, private rooms respect sleeps and need an
   assert.deepEqual(defaultSplit(2, 2, 1), [{ adults: 1, children: 1 }, { adults: 1, children: 0 }]);
   assert.equal(checkSplit([{ adults: 2, children: 1 }], dbl, 2, 1), 'Room 1 sleeps up to 2.');
   assert.equal(checkSplit([{ adults: 1, children: 1 }, { adults: 1, children: 0 }], dbl, 2, 1), '');
+});
+
+test('hold: same active allocation keeps its expiry across checkout choices and back navigation', () => {
+  const now = 1_800_000_000_000;
+  const draft = {
+    propertyId: 'natura', roomId: 'n-d6m', units: ['B3'],
+    checkIn: '2026-12-08', checkOut: '2026-12-11', holdUntil: now + 4 * 60e3,
+    meal: 'none', rate: 'flex',
+  };
+  draft.holdSelection = holdSelectionFor(draft);
+  assert.equal(holdIsActiveForDraft(draft, now), true);
+  assert.equal(holdIsActiveForDraft({ ...draft, meal: 'breakfast', rate: 'saver' }, now), true);
+  assert.equal(holdIsActiveForDraft({ ...draft, units: ['B2'] }, now), false);
+  assert.equal(holdIsActiveForDraft({ ...draft, checkOut: '2026-12-12' }, now), false);
+  assert.equal(holdIsActiveForDraft(draft, draft.holdUntil), false);
 });

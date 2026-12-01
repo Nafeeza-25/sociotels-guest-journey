@@ -17,6 +17,7 @@ export function startHoldTimer(root, go) {
     if (state.draft && state.draft.holdUntil && left === 0) {
       clearInterval(timer);
       state.draft.holdUntil = null;
+      state.draft.holdSelection = null;
       save();
       const d = openDialog(html`<h2>Your hold has ended</h2><p class="muted">We released your room so others can book it. Your details are saved; let’s check it’s still free.</p>
         <div class="row" style="justify-content:flex-end;margin-top:24px"><button class="btn" data-again>Check again</button></div>`, { label: 'Hold ended' });

@@ -23,6 +23,7 @@ import { EXTRAS, VOUCHERS, getProperty, getRoom } from './data/catalog.js';
 import { createInventory } from './domain/inventory.js';
 import { quote } from './domain/pricing.js';
 import { applyExtension } from './domain/bookings.js';
+import { holdIsActiveForDraft, holdSelectionFor } from './domain/holds.js';
 import { assistantReply } from './domain/assistant.js';
 
 export const inventory = createInventory({ getBookings: () => state.bookings, getForced: () => state.forced });
@@ -59,10 +60,12 @@ const newRef = () => 'SOC-' + Math.random().toString(36).slice(2, 7).toUpperCase
 export async function holdUnits() {
   await wait(250);
   const d = state.draft;
+  if (holdIsActiveForDraft(d)) return { ok: true, reused: true };
   const property = getProperty(d.propertyId), room = getRoom(property, d.roomId);
   const ok = d.units.every((u) => inventory.isUnitFree(property, room, u, d.checkIn, d.checkOut));
   if (!ok) return { ok: false };
   d.holdUntil = Date.now() + HOLD_MINUTES * 60e3;
+  d.holdSelection = holdSelectionFor(d);
   save();
   return { ok: true };
 }

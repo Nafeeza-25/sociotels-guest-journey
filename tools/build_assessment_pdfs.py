@@ -231,7 +231,7 @@ def design_pdf(path):
       ('Property','Gallery, representative-photo disclosure, rooms, amenities, policies and reviews.','Natura is named as the real Sociotels property; its displayed photos remain representative stock.','03-property.png'),
       ('Room and bed','Choose a room type and an exact available bed; meals and rate terms follow below.','The selected bunk is highlighted. Occupancy, meal plans and cancellation choices are handled in this live flow.','04-room.png'),
       ('Guest details','Enter the lead guest, contact, arrival details and optional requests.','The capture uses fictional demo contact details. Optional extras remain unselected.','05-guest.png'),
-      ('Review','See the itemised total, booking fee, payment timing and dated cancellation terms.','The live price card shows the tax, ₹0 fee, total and the 30% deposit option.','06-review.png'),
+      ('Review','See the itemised total, booking fee, payment timing and dated cancellation terms.','The captured “GST (12%, demo)” is a placeholder. Current rate for eligible accommodation ≤₹7,500/unit/day: 5% without ITC.','06-review.png'),
       ('Payment','Choose UPI, card or net banking; this capture shows a declined UPI payment.','The mock checkout says no money was taken and offers a retry or another method.','07-payment-declined.png'),
       ('Confirmation','Review the booking reference, selected bed, dates, paid amount and next steps.','This is the completed mock booking; payment and confirmation messaging are simulated.','08-confirmation.png'),
       ('My trips','Find upcoming stays and open a booking to manage it.','The live Trips list shows seeded and newly created demo bookings.','09-trips.png'),
@@ -370,9 +370,9 @@ def presentation_pdf(path):
     label('DETAIL FROM LIVE MOBILE SCREEN',70,83,7,GREEN)
     label('Actual review price and payment choices',330,389,15,INK,DISPLAY_B)
     y=350
-    for text in ['Room: ₹650 x 1 bed x 3 nights = ₹1,950 before tax.','GST (12%, demo): ₹234.','Booking fee: ₹0.','All-in total: ₹2,184.','Pay 30% now is offered as an alternative.']:
+    for text in ['Room: ₹650 x 1 bed x 3 nights = ₹1,950 before tax.','GST (12%, demo placeholder): ₹234.','Booking fee: ₹0.','All-in total: ₹2,184.','Pay 30% now is offered as an alternative.']:
         y-=bullet(text,332,y,555,11.5)+15
-    para('This is a detail crop from the actual prototype review screen. Amounts and property data are simulated.',332,137,540,10,14,MUTED)
+    para('The 12% figure is a demo placeholder, not a current-rate claim. Accommodation at or below ₹7,500/unit/day is currently taxed at 5% without ITC. Amounts and property data are simulated.',332,115,540,9,12,MUTED)
     c.showPage()
 
     # 6. Visual language
@@ -398,7 +398,7 @@ def presentation_pdf(path):
     for text in ['Eight-step booking with retained guest input','Exact unit selection and guest occupancy checks','Meal plans, flexible / non-refundable rates','Itemised total, dated cancellation and 30% deposit','Mock UPI, card and net-banking decline / retry']:
         y-=bullet(text,82,y,470,11.5)+14
     box(618,116,284,300,PALE,None,16)
-    label('17 / 17',646,343,34,GREEN,DISPLAY_B); label('domain unit tests pass',646,318,11,INK)
+    label('18 / 18',646,343,34,GREEN,DISPLAY_B); label('domain unit tests pass',646,318,11,INK)
     c.setStrokeColor(colors.HexColor('#C9D9D3')); c.line(646,294,872,294)
     label('MANUAL BROWSER REVIEW',646,269,8,GREEN)
     para('Full mock booking through confirmation, including declined UPI and retry. Desktop and phone-width layouts were checked; no console errors were observed.',646,255,220,10.5,15,INK)

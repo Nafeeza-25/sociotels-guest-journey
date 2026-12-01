@@ -10,7 +10,7 @@ import { unreadForGuest, needsHost } from '../api.js';
 import { statusOf, STATUS_LABEL } from '../domain/bookings.js';
 import { FIT_LABEL } from '../domain/fit.js';
 import { unitInfo } from '../domain/units.js';
-import { quote, MEAL_PLANS } from '../domain/pricing.js';
+import { quote, MEAL_PLANS, TAX_RATE } from '../domain/pricing.js';
 import { unitsNeeded, partyLabel } from '../domain/occupancy.js';
 
 /* ---------------- frame ---------------- */
@@ -78,7 +78,7 @@ export function stepper(current, { reached = current } = {}) {
 export function priceLines(q, { deposit } = {}) {
   if (!q) return '';
   return html`<dl class="lines">${q.lines.map((l) => html`<div class="${l.kind === 'saving' ? 'is-saving' : ''}"><dt>${l.label}</dt><dd>${l.amount < 0 ? '−' : ''}${inr(Math.abs(l.amount))}</dd></div>`)}
-      <div><dt>GST (12%, demo)</dt><dd>${inr(q.tax)}</dd></div>
+      <div><dt>GST (${Math.round(TAX_RATE * 100)}%, demo placeholder)</dt><dd>${inr(q.tax)}</dd></div>
       <div class="is-zero"><dt>Booking fee</dt><dd>₹0</dd></div></dl>
     <div class="total"><span>Total</span><strong class="num" data-total>${inr(q.total)}</strong></div>
     ${deposit ? html`<p class="xsmall muted" style="text-align:right">Pay ${inr(q.deposit)} now, ${inr(q.total - q.deposit)} at check-in</p>` : html`<p class="xsmall muted" style="text-align:right">Includes all taxes. Nothing added later.</p>`}`;

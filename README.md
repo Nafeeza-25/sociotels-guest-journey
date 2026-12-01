@@ -85,7 +85,7 @@ src/domain/           pure business logic, no DOM, unit tested
 src/ui/               icons, photo, motion, overlay, search bar + calendar, shared components, hold timer
 src/pages/            home · stays · property · room · guest · review · pay · booked · trips · trip · host
 src/styles/           tokens.css · components.css · pages.css
-tests/                17 domain unit tests (npm test)
+tests/                18 domain unit tests (npm test)
 vendor/               Motion library + licence
 tools/                no-cache Node/Python servers, PDF rebuild script and photo utilities
 ```
@@ -93,16 +93,16 @@ tools/                no-cache Node/Python servers, PDF rebuild script and photo
 ## Tests
 
 ```bash
-npm test                  # 17 domain tests; no project dependencies
+npm test                  # 18 domain tests; no project dependencies
 ```
 
 ## Assumptions and limitations
 
 - Availability for other guests is generated from a seed; bookings you make really block beds (stored in your browser).
-- GST is shown at 12% as a demo placeholder; the current rate for rooms up to ₹7,500 per night is 5% without input tax credit (effective 22 Sep 2025), and rates are configurable per property ([official PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2167151&lang=2&reg=48)). Long-stay discounts (8% weekly, 20% monthly), the non-refundable discount (10%), breakfast price and 48-hour cancellation window are also placeholders a property would configure.
+- The prototype's 12% GST line is a demo placeholder, not a current-rate claim. For accommodation at or below ₹7,500 per unit per day, the current rate is 5% without input tax credit (effective 22 Sep 2025); confirm each property's treatment before launch ([official PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2167151&lang=2&reg=48)). Production tax rules must be configured per property. Long-stay discounts (8% weekly, 20% monthly), the non-refundable discount (10%), breakfast price and 48-hour cancellation window are also placeholders.
 - Payments, emails, WhatsApp, channel sync and staff replies are simulated; the house assistant is rule-based.
 - Map and fonts load from OpenStreetMap and Google Fonts; everything else works offline.
-- The complete mock booking path was browser-tested through confirmation, including a declined UPI attempt and a successful retry. Layout checks covered desktop, 393 px phone and 768 px tablet widths; the main routes had no page-level horizontal overflow. A follow-up desktop check found no overflow or console errors, and the page transition settled cleanly. The engine has 17 unit tests. There are no automated browser tests or screen-reader audit yet. The host calendar and property tabs scroll within their own containers on narrow screens.
+- The complete mock booking path was browser-tested through confirmation, including a declined UPI attempt and a successful retry. Layout checks covered desktop, 393 px phone and 768 px tablet widths; the main routes had no page-level horizontal overflow. A follow-up desktop check found no overflow or console errors, and the page transition settled cleanly. The engine has 18 unit tests. There are no automated browser tests or screen-reader audit yet. The host calendar and property tabs scroll within their own containers on narrow screens.
 
 ---
 
@@ -117,6 +117,6 @@ npm test                  # 17 domain tests; no project dependencies
 
 **Extent:** Substantial. AI tools wrote much of the first-draft code, UI and research text.
 
-**What I did myself:** I chose the calmer, photo-led design direction and made total-price transparency a core product decision. I chose the booking flow and features, added occupancy, meal-plan and rate-plan rules, tested the booking journey in the browser at desktop and 393 px phone widths, ran the 17 domain tests, and reviewed and revised AI-generated work.
+**What I did myself:** I chose the calmer, photo-led design direction and made total-price transparency a core product decision. I chose the booking flow and features, added occupancy, meal-plan and rate-plan rules, tested the booking journey in the browser at desktop and 393 px phone widths, ran the 18 domain tests, and reviewed and revised AI-generated work.
 
 **What I can explain:** The eight-step booking flow, total-price calculation, and the product decisions described above.

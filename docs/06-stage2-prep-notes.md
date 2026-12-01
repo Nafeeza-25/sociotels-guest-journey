@@ -30,7 +30,7 @@ Stage 2 is a technical presentation and discussion. They said they value *unders
 | Where did AI help and where did you decide? | Be specific and truthful (see README disclosure). |
 
 ## 4. Things to double-check before you submit
-- [ ] Run the prototype with `python tools/serve.py` and the 17 tests with `npm test`. Automated browser tests have not been built.
+- [ ] Run the prototype with `npm start` and the 18 unit tests with `npm test`. Automated browser tests have not been built.
 - [ ] You rewrote the "My contribution" part of the README truthfully.
 - [ ] Your resume claims match what you say about PHP and backend skills.
 - [ ] GitHub repository is **public or shared with them**, and the live URL opens.
@@ -40,5 +40,5 @@ Stage 2 is a technical presentation and discussion. They said they value *unders
 ## 5. Known gaps to mention before they find them
 - No real backend, payments or channel sync.
 - Property details, pricing and availability are demo data. Unsplash photos are representative stock images, not real property photos; credits are in `ATTRIBUTIONS.md`.
-- No automated browser tests. The 17 engine unit tests pass.
+- No automated browser tests. The 18 engine unit tests pass.
 - Desktop and phone-width booking were hand-tested with no console errors. Visible, un-throttled transition rendering was not verified; no screen-reader audit was run.

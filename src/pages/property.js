@@ -159,7 +159,7 @@ export function startDraft(propertyId, roomId) {
     propertyId, roomId, units: [], checkIn: s.checkIn, checkOut: s.checkOut,
     adults: s.adults, children: s.children, guests: s.guests, split: [],
     rate: prev ? prev.rate : 'flex', meal: prev ? prev.meal : 'none',
-    extras: prev ? prev.extras : {}, voucher: prev ? prev.voucher : '', holdUntil: null, payMode: 'full', method: 'upi',
+    extras: prev ? prev.extras : {}, voucher: prev ? prev.voucher : '', holdUntil: null, holdSelection: null, payMode: 'full', method: 'upi',
     guest: prev ? prev.guest : { ...prof, purpose: s.purposes[0] || '' },
   };
   save();
