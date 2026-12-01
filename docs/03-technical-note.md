@@ -140,5 +140,5 @@ audit_log(id, actor, action, entity, entity_id, at)
 
 - Direct bookings and a channel manager can share one inventory source.
 - The first release targets web and mobile web, not a native app.
-- Tax rates in the prototype are placeholders; real GST rules must be configured per property with a tax professional.
+- GST is shown at 12% as a demo placeholder; the current rate for rooms up to ₹7,500 per night is 5% without input tax credit (effective 22 Sep 2025), and rates are configurable per property ([official PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2167151&lang=2&reg=48)). Confirm the applicable tax treatment for each property with a tax professional.
 - Sociotels' settlement model (who collects payments and pays out to properties) is still to be decided.

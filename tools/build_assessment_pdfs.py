@@ -409,6 +409,7 @@ def presentation_pdf(path):
     for text in ['PHP API + transactional inventory guard.','Payment gateway test mode and webhook handling.','Automated browser journey and accessibility review.','Decide security, privacy and live-operations ownership.']:
         y-=bullet(text,516,y,350,10.5)+13
     label('MY CONTRIBUTION',58,106,8,GREEN); para('I redesigned the front end, added occupancy and rate rules, tested the booking journey and fixed issues found. AI assistance was substantial in early code, design and research drafts; I am continuing to study the implementation and will be clear about what I have and have not reviewed.',58,95,810,9.5,13,INK)
+    label('TOOLS',58,53,8,GREEN); para('Tools: Claude Code, plus Grok- and Consensus-generated research material.',58,43,810,9.5,13,INK)
     c.showPage()
     c.save()
 

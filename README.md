@@ -37,7 +37,7 @@ The PDFs in `docs/` are rebuilt for the current prototype. The Markdown and HTML
 | E/F — Technical approach and scale | [Technical PDF](docs/03-technical-note.pdf) · [editable source](docs/03-technical-note.md) |
 | Final presentation | [Presentation PDF](docs/05-final-presentation.pdf) |
 
-The UI/UX PDF uses screenshots captured from the running prototype at a phone-width viewport. The original older captures remain in `docs/screens/`; current captures are in `docs/screens/current/`. The source code is available on [GitHub](https://github.com/Nafeeza-25/sociotels-guest-journey). There is no live deployment link yet.
+The UI/UX PDF uses screenshots captured from the running prototype at a phone-width viewport. The original older captures remain in `docs/screens/`; current captures are in `docs/screens/current/`. The source code is on [GitHub](https://github.com/Nafeeza-25/sociotels-guest-journey), and the live prototype is on [GitHub Pages](https://nafeeza-25.github.io/sociotels-guest-journey/).
 
 ## The booking flow
 
@@ -75,7 +75,7 @@ Library: **Motion** (motion.dev, the library formerly called Framer Motion; MIT 
 index.html            entry page
 src/main.js           app shell, hash router, view transitions, skeleton loading
 src/store.js          app state (one object in localStorage) + demo seed, re-anchored to today
-src/api.js            the ONLY place that changes data; each function maps to a backend endpoint
+src/api.js            centralized demo-data operations; intended boundary for future backend endpoints
 src/core/             dates, formatting, safe HTML templating (auto-escapes), storage
 src/data/             catalog.js (properties, rooms, policies), photos.js (manifest)
 src/domain/           pure business logic, no DOM, unit tested
@@ -98,7 +98,7 @@ npm test                  # 17 domain tests; no project dependencies
 ## Assumptions and limitations
 
 - Availability for other guests is generated from a seed; bookings you make really block beds (stored in your browser).
-- GST (12%), long-stay discounts (8% weekly, 20% monthly), the non-refundable discount (10%), breakfast price and the 48-hour cancellation window are placeholders a property would configure.
+- GST is shown at 12% as a demo placeholder; the current rate for rooms up to ₹7,500 per night is 5% without input tax credit (effective 22 Sep 2025), and rates are configurable per property ([official PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2167151&lang=2&reg=48)). Long-stay discounts (8% weekly, 20% monthly), the non-refundable discount (10%), breakfast price and 48-hour cancellation window are also placeholders a property would configure.
 - Payments, emails, WhatsApp, channel sync and staff replies are simulated; the house assistant is rule-based.
 - Map and fonts load from OpenStreetMap and Google Fonts; everything else works offline.
 - The complete mock booking path was browser-tested through confirmation, including a declined UPI attempt and a successful retry. Layout checks covered desktop, 393 px phone and 768 px tablet widths; the main routes had no page-level horizontal overflow. A follow-up desktop check found no overflow or console errors, and the page transition settled cleanly. The engine has 17 unit tests. There are no automated browser tests or screen-reader audit yet. The host calendar and property tabs scroll within their own containers on narrow screens.
