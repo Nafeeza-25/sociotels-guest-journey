@@ -13,7 +13,7 @@ Sociotels is building a network of community-oriented hospitality spaces. Its fi
 | Method | What I did |
 |---|---|
 | Desk research | Read industry material on OTA commissions, double bookings and channel managers (sources at the end). |
-| Product review | Reviewed Sociotels' public fellowship material and the role description (website, WhatsApp enquiry flow, AxisRooms integration, voucher and partner tracking). |
+| Product review | Reviewed the supplied fellowship task note and role description to understand the requested guest journey and assessment scope. |
 | Journey analysis | Walked the full guest journey as a traveller and listed every point where a guest must stop, guess, or ask someone. |
 
 **Limit:** I have not interviewed guests or owners. The personas below are **hypotheses built from desk research**, and section 7 lists how I would validate them in the first two weeks of a fellowship. Figures are quoted only where a source supports them.
@@ -86,12 +86,12 @@ Sources for these design patterns: [Airbnb's April 2025 announcement](https://ne
 |---|---|---|
 | Bed-level uncertainty | Real bunk map with lower/upper beds, live availability, group selection | Room & bed selection screen |
 | Hard to compare | Unified listing with filters and side-by-side compare (up to 3) | Listing + compare modal |
-| Price shock | Running price breakdown from the first selection: base, long-stay discount, extras, voucher, taxes | Sticky summary on every step |
-| Trust and safety | Female-only dorms with confirmation at booking, verified-stay reviews | Details step, reviews |
-| Friction after booking | In-booking chat with quick questions, WhatsApp hand-off, calendar file | Messages tab |
-| Extensions | Real-time check of the same bed, then the longest possible stay or a bed switch | Extend stay tab |
+| Price shock | Running price breakdown with base, long-stay discount, extras, voucher and taxes | Sticky summary in the room-to-payment flow |
+| Trust and safety | Female-only dorm booking confirmation | Guest details step |
+| Friction after booking | Booking-linked messages, WhatsApp hand-off and calendar download | Messages and confirmation |
+| Extensions | Demo availability check for the same bed, then alternatives | Extend stay tab |
 | Long-stay logic | 8% weekly and 20% monthly demo discounts, co-working passes, receipts | Pricing engine, extras |
-| Commission and double bookings | One inventory source; channel-manager sync (AxisRooms) designed in; direct booking engine | Host concept view, technical note |
+| Commission and double bookings | A shared inventory and channel-manager connection are proposed for production; the prototype uses simulated inventory | Technical note |
 | Weak guest relationship | Vouchers, partner referral tracking, events, feedback loop | Voucher field, feedback tab |
 
 ## 7. How I would validate this
@@ -115,4 +115,4 @@ Sources for these design patterns: [Airbnb's April 2025 announcement](https://ne
 - LocalCircles, [consumer poll on online travel apps and fee disclosure](https://localcircles.com/a/press/page/travel-apps-survey), 5 November 2019. Self-selected survey with 27,000+ votes from 12,000+ unique consumers across 200 districts; old and not a representative estimate of current behavior.
 - Government of India, [Guidelines for Prevention and Regulation of Dark Patterns, 2023](https://consumeraffairs.nic.in/sites/default/files/The%20Guidelines%20for%20Prevention%20and%20Regulation%20of%20Dark%20Patterns%2C%202023.pdf). Official regulatory source; cited as a design constraint, not as user-preference research.
 
-The research pack also contains AI-generated secondary synthesis. I treated it as a lead list, not as evidence unless a claim could be tied to a source above. No primary interviews, owner operations data or competitor-site audit were completed for this prototype.
+No primary interviews, owner operations data or competitor-site audit were completed for this prototype. Research claims above are linked to their cited sources; the product decisions are hypotheses for further validation.

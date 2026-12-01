@@ -37,7 +37,7 @@ The PDFs in `docs/` are rebuilt for the current prototype. The Markdown and HTML
 | E/F — Technical approach and scale | [Technical PDF](docs/03-technical-note.pdf) · [editable source](docs/03-technical-note.md) |
 | Final presentation | [Presentation PDF](docs/05-final-presentation.pdf) |
 
-The UI/UX PDF uses screenshots captured from the running prototype at a phone-width viewport. The original older captures remain in `docs/screens/`; current captures are in `docs/screens/current/`. The source code is on [GitHub](https://github.com/Nafeeza-25/sociotels-guest-journey), and the live prototype is on [GitHub Pages](https://nafeeza-25.github.io/sociotels-guest-journey/).
+The UI/UX PDF uses screenshots captured from the running prototype at a phone-width viewport. The source code is on [GitHub](https://github.com/Nafeeza-25/sociotels-guest-journey), and the live prototype is on [GitHub Pages](https://nafeeza-25.github.io/sociotels-guest-journey/).
 
 ## The booking flow
 
@@ -52,7 +52,7 @@ The UI/UX PDF uses screenshots captured from the running prototype at a phone-wi
 | 7 | **Payment** | UPI, card or net banking (mock) with a processing state and an error and retry state |
 | 8 | **Confirmation** | Booking ID, full summary, receipt, calendar file, share, manage |
 
-A progress stepper, a sticky summary (a bottom bar on phones) and a 10-minute hold timer run through steps 4–7. Completed steps are links, and going back keeps everything the guest entered.
+A progress stepper, a sticky price summary (a bottom bar on phones) and a 10-minute hold timer run through the room-to-payment flow. Completed steps are links, and going back keeps everything the guest entered.
 
 ## Design system
 
@@ -86,7 +86,6 @@ src/styles/           tokens.css · components.css · pages.css
 tests/                17 domain unit tests (npm test)
 vendor/               Motion library + licence
 tools/                no-cache Node/Python servers, PDF rebuild script and photo utilities
-legacy-v1/            the first prototype, kept for reference
 ```
 
 ## Tests
@@ -109,13 +108,13 @@ npm test                  # 17 domain tests; no project dependencies
 
 | Tool | What I used it for |
 |---|---|
-| **Claude Code** | Helped draft and redesign the front end and UI, and supported research, tests and assessment documents. |
-| **OpenAI Codex** | Helped refine the booking journey, add motion and transitions, investigate implementation issues, update the README and publish the source repository. |
-| **Google Antigravity** | Helped explore the UI and review the prototype in a browser, including the guest journey and page interactions. |
-| **Grok and Consensus** | Supplied research leads in the research pack. I treated them as leads and used claims only when I could connect them to a cited source. |
+| **Claude Code** | Helped create and refine the app's first code and UI drafts, tests, and assessment text. |
+| **OpenAI Codex** | Helped refine the prototype, implement motion and transitions, update project documentation, and prepare the source repository. |
+| **Google Antigravity** | Helped review the interface and guest journey in a browser. |
+| **Grok and Consensus** | Helped generate research leads and draft synthesis; cited sources were used to support research claims. |
 
 **Extent:** Substantial. AI tools wrote much of the first-draft code, UI and research text.
 
-**What I did myself:** I chose the calmer, photo-led design direction and made total-price transparency a core product decision. I decided the booking flow and which features to keep. I tested the full booking journey in the browser at desktop and phone widths, ran the 17 domain tests, selected the fixes, and rejected or changed output that did not fit.
+**What I did myself:** I chose the calmer, photo-led design direction and made total-price transparency a core product decision. I chose the booking flow and features, added occupancy, meal-plan and rate-plan rules, tested the booking journey in the browser at desktop and 393 px phone widths, ran the 17 domain tests, and reviewed and revised AI-generated work.
 
-**What I am still studying:** Parts of the pricing and inventory logic. I can explain the booking flow, the price calculation and the technical design, and I will say openly where I have not reviewed a part in depth.
+**What I can explain:** The eight-step booking flow, total-price calculation, and the product decisions described above. **Reviewing before Stage 2:** the implementation details in `src/domain/pricing.js`, `src/domain/occupancy.js`, `src/domain/inventory.js`, and `src/store.js`; I will distinguish my product understanding from code I have not yet studied closely.

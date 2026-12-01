@@ -240,8 +240,6 @@ def design_pdf(path):
         paragraph(c,desc,tx,h-58*mm,tw,11,15,INK)
         c.setFillColor(GREEN); c.setFont(FONT_B,9); c.drawString(tx,h-105*mm,'DESIGN DECISION')
         paragraph(c,response,tx,h-111*mm,tw,11,15,INK)
-        c.setFillColor(PALE); c.roundRect(tx,44*mm,tw,25*mm,3*mm,fill=1,stroke=0)
-        paragraph(c,'Representative Unsplash imagery is disclosed in the interface. Property, price, availability and payment data are simulated. See ATTRIBUTIONS.md for photo credits.',tx+5*mm,63*mm,tw-10*mm,8.2,10.5,GREEN)
         c.setStrokeColor(LINE); c.line(18*mm,13*mm,w-18*mm,13*mm); c.setFillColor(MUTED); c.setFont(FONT,7); c.drawString(18*mm,8*mm,'SOCIOTELS  /  LIVE PROTOTYPE CAPTURES'); c.drawRightString(w-18*mm,8*mm,str(no+1))
         c.showPage()
     c.save()
@@ -355,8 +353,10 @@ def presentation_pdf(path):
     box(58,112,512,303,colors.white,LINE,14)
     screen_image('01-home-desktop.png',72,114,484,299)
     label('ACTUAL HOME SCREEN  /  DESKTOP CAPTURE',614,389,8,GREEN)
-    label('Warm white',614,376,12,INK,DISPLAY_B); label('Ink',614,337,12,INK,DISPLAY_B); label('Deep green',614,298,12,GREEN,DISPLAY_B)
-    para('Instrument Serif headings, Instrument Sans UI and a shared token system for colour, spacing, corners and motion.',614,266,270,12,17,INK)
+    for y,swatch,name in [(345,colors.HexColor('#FAF9F6'),'Warm white'),(312,colors.HexColor('#1B1E24'),'Ink'),(279,GREEN,'Deep green')]:
+        c.setFillColor(swatch); c.roundRect(614,y,20,20,4,fill=1,stroke=0)
+        label(name,645,y+4,11,INK,DISPLAY_B)
+    para('Instrument Serif headings, Instrument Sans UI and a shared token system for colour, spacing, corners and motion.',614,241,270,11,15,INK)
     chip('150–350 MS MOTION  ·  REDUCED-MOTION AWARE',614,154)
     para('Photos are licensed Unsplash stock, disclosed as representative. Replace them with property-owned images before launch.',614,119,270,9.5,13,MUTED)
     c.showPage()
@@ -408,8 +408,9 @@ def presentation_pdf(path):
     y=350
     for text in ['PHP API + transactional inventory guard.','Payment gateway test mode and webhook handling.','Automated browser journey and accessibility review.','Decide security, privacy and live-operations ownership.']:
         y-=bullet(text,516,y,350,10.5)+13
-    label('MY CONTRIBUTION',58,106,8,GREEN); para('I redesigned the front end, added occupancy and rate rules, tested the booking journey and fixed issues found. AI assistance was substantial in early code, design and research drafts; I am continuing to study the implementation and will be clear about what I have and have not reviewed.',58,95,810,9.5,13,INK)
-    label('TOOLS',58,53,8,GREEN); para('Tools: Claude Code, plus Grok- and Consensus-generated research material.',58,43,810,9.5,13,INK)
+    label('MY CONTRIBUTION',58,106,8,GREEN); para('I chose the photo-led direction and total-price-first approach, defined the booking journey, and added occupancy, meal-plan and rate-plan rules.',58,95,810,9.5,13,INK)
+    label('TOOLS',58,70,8,GREEN); para('Claude Code · OpenAI Codex · Google Antigravity · Grok and Consensus research drafts',58,59,810,8.5,11,INK)
+    para('GitHub: github.com/Nafeeza-25/sociotels-guest-journey  ·  Live: nafeeza-25.github.io/sociotels-guest-journey/',58,49,844,8,10,INK)
     c.showPage()
     c.save()
 

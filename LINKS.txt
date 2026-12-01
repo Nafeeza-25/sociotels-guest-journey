@@ -1,0 +1,20 @@
+Sociotels assessment links and file index — Nafeeza Zakir
+
+GitHub repository: https://github.com/Nafeeza-25/sociotels-guest-journey
+Live prototype: https://nafeeza-25.github.io/sociotels-guest-journey/
+
+Deliverables
+- Task A — Research and problem identification: docs/01-problem-statement-and-research.pdf
+- Task B — Guest journey map: docs/02-user-journey-map.pdf
+- Task C — UI/UX designs: docs/04-ui-ux-designs.pdf
+- Task D — Functional prototype: GitHub Pages link above (demo only)
+- Tasks E/F — Technical note and future scalability: docs/03-technical-note.pdf
+- Final presentation: docs/05-final-presentation.pdf
+
+Assumptions and limits
+- The prototype uses simulated property, availability, booking and payment data. No real payment is taken.
+- GST is shown at 12% as a demo placeholder. The technical note and README describe the current rate assumption and cite the official government release.
+- The UI includes representative licensed Unsplash photographs; it is not a live Sociotels booking service.
+
+Suggested GitHub repository description:
+Photo-led guest journey prototype for Sociotels, with bed-level booking, transparent pricing and simulated post-booking tools.

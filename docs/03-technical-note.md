@@ -10,11 +10,11 @@
 
 The implementation is a no-build, plain HTML/CSS/JavaScript app. The current eight-step booking path is **search → results → property → room → guest details → review → payment → confirmation**. The guest can select an exact bed or room, assign guests subject to occupancy limits, choose a meal plan and flexible or non-refundable rate, review dated cancellation terms and an itemised total, then simulate UPI, card or net-banking payment including decline and retry. A stepper and sticky summary persist across steps; returning to earlier steps retains entered values. Existing availability, pricing, extension and messaging logic is reused, with occupancy, rate-plan and meal-plan rules added.
 
-Prices are all-in with taxes, show a ₹0 booking-fee line, and optional extras start off. Scarcity copy appears only when supported by availability. The visual system is warm white, ink and deep green, with Instrument Serif headings and Instrument Sans UI; shared tokens live in `src/styles/tokens.css`. Motion uses the framework-free Motion library; page and photo transitions use the browser View Transitions API and respect reduced motion.
+Prices are all-in with taxes, show a ₹0 booking-fee line, and optional extras start off. Scarcity copy appears only when supported by availability. The visual system is warm white, ink and deep green, with Instrument Serif headings and Instrument Sans UI; shared tokens live in `src/styles/tokens.css`.
 
-The 43 licensed Unsplash photos in `assets/photos/` are representative stock imagery, not photos of the real properties. Two images with hotel signage were removed. Reviewer identities are initials. See `ATTRIBUTIONS.md`; replace stock images with property-owned photos before a real launch. The app states that imagery is representative.
+The 43 licensed Unsplash photos in `assets/photos/` are representative stock imagery, not photos of the real properties. Reviewer identities are initials. See `ATTRIBUTIONS.md`; replace stock images with property-owned photos before a real launch. The app states that imagery is representative.
 
-Hand verification covered desktop and phone-width booking, with no console errors; the 17 engine unit tests pass. Visible, un-throttled transition rendering was not verified, and no screen-reader audit or automated browser tests were run. The local server is `python tools/serve.py` and sets no-cache headers. Demo Guide contains the walkthrough, test payment details and reset control. Payments, emails and channel sync remain simulated; map and fonts need internet.
+The 17 engine unit tests pass. No screen-reader audit or automated browser tests were run. The local server is `python tools/serve.py` and sets no-cache headers. Demo Guide contains the walkthrough, test payment details and reset control. Payments, emails and channel sync remain simulated; map and fonts need internet.
 
 | | Prototype (submitted) | Proposed production system |
 |---|---|---|
@@ -80,7 +80,7 @@ audit_log(id, actor, action, entity, entity_id, at)
 2. The guest pays on the gateway's hosted checkout (UPI, cards, netbanking). Card data never touches Sociotels servers, which keeps PCI scope minimal.
 3. The gateway calls our **webhook**. We verify the signature, make the handler idempotent (same event twice has no extra effect), mark the payment captured and confirm the booking.
 4. The browser return URL only shows the status; the webhook is the source of truth. If the webhook is delayed, the page polls the booking status.
-5. Failures (declined, timeout, abandoned) keep the hold until it expires and show a retry (the prototype shows a declined-card message). Refunds use the gateway API and a refund row. A daily reconciliation job compares gateway settlements with `payments`.
+5. Failures (declined, timeout, abandoned) keep the hold until it expires and show a retry (the prototype shows a declined UPI message). Refunds use the gateway API and a refund row. A daily reconciliation job compares gateway settlements with `payments`.
 6. Pay-30%-now and pay-at-property modes are supported by recording `paid` and `total` separately, as the prototype does.
 
 ## 6. Supporting multiple properties
