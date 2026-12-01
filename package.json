@@ -1,0 +1,11 @@
+{
+  "name": "sociotels-guest-journey",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Prototype: a digital guest journey for Sociotels (Product & Technology Fellowship assessment).",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/domain.test.mjs"
+  }
+}

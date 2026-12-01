@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sociotels</title>
+  <meta name="description" content="Prototype of the Sociotels guest journey: search, compare, choose your exact room or bed, review an all-in price, pay, and manage your stay.">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E5B4B'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='white' text-anchor='middle'%3Es%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap">
+  <link rel="preload" as="image" type="image/avif" href="assets/photos/v-shore-1600.avif" imagesrcset="assets/photos/v-shore-480.avif 480w, assets/photos/v-shore-960.avif 960w, assets/photos/v-shore-1600.avif 1600w" imagesizes="100vw">
+  <link rel="stylesheet" href="src/styles/tokens.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/pages.css">
+</head>
+<body>
+  <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Skip to content</a>
+  <div id="app"><p style="padding:48px;text-align:center;font-family:system-ui">Loading Sociotels…</p></div>
+  <div id="toasts" aria-live="polite"></div>
+  <noscript><p style="padding:48px;text-align:center">This prototype needs JavaScript. Please enable it and reload.</p></noscript>
+  <!-- Motion (motion.dev, MIT licence), stored locally so the prototype works offline -->
+  <script src="vendor/motion.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
