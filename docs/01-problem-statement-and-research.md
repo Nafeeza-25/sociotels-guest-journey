@@ -47,7 +47,7 @@ These are provisional personas to make the journey concrete. Their ages, circums
 
 ### 4.3 Independent property owners
 
-These are **problem hypotheses**, not findings from owner interviews. The fellowship materials point to direct booking, channel management and partner tracking as relevant product areas; I would validate the day-to-day costs with an owner before choosing a build order.
+These are **problem hypotheses**, not findings from owner interviews. The task note frames the scope around property discovery, booking, extended stays, property management and distribution. I treat these as assessment areas, not validated findings about owners' day-to-day needs.
 
 1. **Margin pressure.** OTA commissions may make repeat direct bookings more valuable. The rate depends on the channel and commercial agreement, so this submission does not assume a fixed commission or market-share figure.
 2. **Inventory coordination.** If the same unit is sold in several places, availability needs a reliable shared source. The prototype simulates one inventory; it does not connect to live channels or prove the current overbooking rate.
@@ -76,23 +76,22 @@ The price-display review was **pattern research only**. I compared public report
 
 ### Prototype v3 design decisions
 
-The current booking experience uses an eight-step path: search, results, property, room, guest details, review, payment and confirmation. It presents a tax-inclusive total, an explicit ₹0 booking-fee line, and keeps optional extras off until selected. “Left at this price” appears only when the demo inventory supports it. These are product choices informed by the limited evidence in section 5a; they are not claims that the prototype has integrated live inventory or payments. The layouts, colours and copy are original to this prototype.
+The prototype uses an eight-step journey from search to confirmation, tax-inclusive totals, an explicit ₹0 booking-fee line and optional extras that stay off until selected. “Left at this price” appears only when demo inventory supports it. Prices and availability are simulated; there are no live inventory or payment integrations.
 
-The redesigned interface is photo-led, using warm white, ink and deep green with hairline borders. Instrument Serif is used for headings and Instrument Sans for UI. Shared colour, spacing, corner and motion values are defined in `src/styles/tokens.css`. See the current flow and implementation notes in the README. All prices, property details and availability remain demo data.
+The photo-led interface uses warm white, ink and deep green, with shared design tokens in `src/styles/tokens.css`. The README describes the flow and implementation. Property details, prices and availability are demo data.
 
 Sources for these design patterns: [Airbnb's April 2025 announcement](https://news.airbnb.com/total-price-display-is-now-standard-globally); [LocalCircles' 2019 travel-app poll](https://localcircles.com/a/press/page/travel-apps-survey); [Government of India, Guidelines for Prevention and Regulation of Dark Patterns, 2023](https://consumeraffairs.nic.in/sites/default/files/The%20Guidelines%20for%20Prevention%20and%20Regulation%20of%20Dark%20Patterns%2C%202023.pdf).
 
 | Challenge | Product answer | Where it is in the prototype |
 |---|---|---|
-| Bed-level uncertainty | Real bunk map with lower/upper beds, live availability, group selection | Room & bed selection screen |
-| Hard to compare | Unified listing with filters and side-by-side compare (up to 3) | Listing + compare modal |
+| Bed-level uncertainty | Bunk map with lower/upper beds, demo availability and group selection | Room & bed selection screen |
 | Price shock | Running price breakdown with base, long-stay discount, extras, voucher and taxes | Sticky summary in the room-to-payment flow |
 | Trust and safety | Female-only dorm booking confirmation | Guest details step |
 | Friction after booking | Booking-linked messages, WhatsApp hand-off and calendar download | Messages and confirmation |
 | Extensions | Demo availability check for the same bed, then alternatives | Extend stay tab |
-| Long-stay logic | 8% weekly and 20% monthly demo discounts, co-working passes, receipts | Pricing engine, extras |
+| Long-stay logic | 8% weekly and 20% monthly demo discounts, co-working desk pass, receipts | Rate selector and guest extras; receipt download from confirmation or trip details |
 | Commission and double bookings | A shared inventory and channel-manager connection are proposed for production; the prototype uses simulated inventory | Technical note |
-| Weak guest relationship | Vouchers, partner referral tracking, events, feedback loop | Voucher field, feedback tab |
+| Guest relationship | Property events, voucher codes and feedback | Trip event RSVPs, voucher field and feedback form; partner referral reporting is not shown in the prototype |
 
 ## 7. How I would validate this
 
@@ -110,9 +109,9 @@ Sources for these design patterns: [Airbnb's April 2025 announcement](https://ne
 
 ## Sources and evidence quality
 
-- Airbnb Newsroom, [total-price display becomes its worldwide default](https://news.airbnb.com/total-price-display-is-now-standard-globally), 21 April 2025. Company announcement; useful for the announced product pattern, not an independent outcome evaluation.
-- The Indian Express, [report on online platform fees and drip pricing](https://indianexpress.com/article/explained/explained-economics/online-payments-tickets-price-rise-reasons-10916419/). Secondary news coverage of a Yatra example and broader sector context; not a direct review of current MakeMyTrip or Goibibo hotel screens.
-- LocalCircles, [consumer poll on online travel apps and fee disclosure](https://localcircles.com/a/press/page/travel-apps-survey), 5 November 2019. Self-selected survey with 27,000+ votes from 12,000+ unique consumers across 200 districts; old and not a representative estimate of current behavior.
-- Government of India, [Guidelines for Prevention and Regulation of Dark Patterns, 2023](https://consumeraffairs.nic.in/sites/default/files/The%20Guidelines%20for%20Prevention%20and%20Regulation%20of%20Dark%20Patterns%2C%202023.pdf). Official regulatory source; cited as a design constraint, not as user-preference research.
+- Airbnb Newsroom, total-price display becomes its worldwide default, 21 April 2025. Company announcement; useful for the announced product pattern, not an independent outcome evaluation. URL: [https://news.airbnb.com/total-price-display-is-now-standard-globally](https://news.airbnb.com/total-price-display-is-now-standard-globally)
+- The Indian Express, report on online platform fees and drip pricing. Secondary news coverage of a Yatra example and broader sector context; not a direct review of current MakeMyTrip or Goibibo hotel screens. URL: [https://indianexpress.com/article/explained/explained-economics/online-payments-tickets-price-rise-reasons-10916419/](https://indianexpress.com/article/explained/explained-economics/online-payments-tickets-price-rise-reasons-10916419/)
+- LocalCircles, consumer poll on online travel apps and fee disclosure, 5 November 2019. Self-selected survey with 27,000+ votes from 12,000+ unique consumers across 200 districts; old and not a representative estimate of current behavior. URL: [https://localcircles.com/a/press/page/travel-apps-survey](https://localcircles.com/a/press/page/travel-apps-survey)
+- Government of India, Guidelines for Prevention and Regulation of Dark Patterns, 2023. Official regulatory source; cited as a design constraint, not as user-preference research. URL: [https://consumeraffairs.nic.in/sites/default/files/The%20Guidelines%20for%20Prevention%20and%20Regulation%20of%20Dark%20Patterns%2C%202023.pdf](https://consumeraffairs.nic.in/sites/default/files/The%20Guidelines%20for%20Prevention%20and%20Regulation%20of%20Dark%20Patterns%2C%202023.pdf)
 
 No primary interviews, owner operations data or competitor-site audit were completed for this prototype. Research claims above are linked to their cited sources; the product decisions are hypotheses for further validation.

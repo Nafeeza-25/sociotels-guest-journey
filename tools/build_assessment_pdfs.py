@@ -162,7 +162,10 @@ def journey_pdf(path):
         cw=(w-2*margin-gap*(cols-1))/cols
         ch=71*mm if page==1 else 108*mm
         top=h-43*mm
-        for idx,item in enumerate(group):
+        # The first eight steps flow left-to-right, then snake back across the
+        # second row so the cards read as one connected journey.
+        visual_group = group[:4] + list(reversed(group[4:])) if page == 1 else group
+        for idx,item in enumerate(visual_group):
             row=idx//cols; col=idx%cols
             x=margin+col*(cw+gap); y=top-(row+1)*ch-row*5*mm
             c.setFillColor(colors.white); c.setStrokeColor(LINE); c.roundRect(x,y,cw,ch,3*mm,fill=1,stroke=1)
@@ -174,6 +177,30 @@ def journey_pdf(path):
                 c.setFillColor(GREEN); c.setFont(FONT_B,7); c.drawString(x+5*mm,yy,label.upper()); yy-=3.7*mm
                 used=paragraph(c,value,x+5*mm,yy,cw-10*mm,7.5,9.5,INK)
                 yy-=used+3*mm
+        if page == 1:
+            c.setStrokeColor(GREEN); c.setFillColor(GREEN); c.setLineWidth(1.2)
+            upper_y = top - ch/2
+            lower_y = top - ch - 5*mm - ch/2
+            for col in range(3):
+                gap_mid = margin + (col+1)*cw + col*gap + gap/2
+                c.line(gap_mid-2*mm,upper_y,gap_mid+2*mm,upper_y)
+                p=c.beginPath(); p.moveTo(gap_mid+2*mm,upper_y); p.lineTo(gap_mid,upper_y+1.4*mm); p.lineTo(gap_mid,upper_y-1.4*mm); p.close()
+                c.drawPath(p,fill=1,stroke=0)
+                c.line(gap_mid+2*mm,lower_y,gap_mid-2*mm,lower_y)
+                p=c.beginPath(); p.moveTo(gap_mid-2*mm,lower_y); p.lineTo(gap_mid,lower_y+1.4*mm); p.lineTo(gap_mid,lower_y-1.4*mm); p.close()
+                c.drawPath(p,fill=1,stroke=0)
+            turn_x = margin + 3*(cw+gap) + cw/2
+            c.line(turn_x,top-ch-1*mm,turn_x,top-ch-4*mm)
+            p=c.beginPath(); p.moveTo(turn_x,top-ch-4*mm); p.lineTo(turn_x-1.4*mm,top-ch-2*mm); p.lineTo(turn_x+1.4*mm,top-ch-2*mm); p.close()
+            c.drawPath(p,fill=1,stroke=0)
+        else:
+            c.setStrokeColor(GREEN); c.setFillColor(GREEN); c.setLineWidth(1.2)
+            mid_y = top - ch/2
+            for col in range(2):
+                gap_mid = margin + (col+1)*cw + col*gap + gap/2
+                c.line(gap_mid-2*mm,mid_y,gap_mid+2*mm,mid_y)
+                p=c.beginPath(); p.moveTo(gap_mid+2*mm,mid_y); p.lineTo(gap_mid,mid_y+1.4*mm); p.lineTo(gap_mid,mid_y-1.4*mm); p.close()
+                c.drawPath(p,fill=1,stroke=0)
         if page==2:
             c.setFillColor(PALE); c.roundRect(18*mm,20*mm,w-36*mm,25*mm,3*mm,fill=1,stroke=0)
             c.setFillColor(GREEN); c.setFont(FONT_B,7.5); c.drawString(23*mm,36*mm,'CROSS-CUTTING GUARDRAIL')
@@ -333,7 +360,7 @@ def presentation_pdf(path):
         para(desc,x+17,y+38,164,9.5,13,MUTED)
     chip('AFTER THE BOOKING',58,107)
     label('Messages',228,114,11,INK); label('→',300,113,12,GREEN); label('Extend',327,114,11,INK); label('→',382,113,12,GREEN); label('Feedback',410,114,11,INK)
-    para('The stepper and stay summary persist while guests move back through the booking.',570,130,300,10,14,MUTED)
+    para('The eight-stage journey has three discovery screens before checkout; the in-flow stepper covers the remaining five phases. The price summary persists as guests move back.',570,130,300,10,14,MUTED)
     c.showPage()
 
     # 5. Price clarity
@@ -354,7 +381,10 @@ def presentation_pdf(path):
     screen_image('01-home-desktop.png',72,114,484,299)
     label('ACTUAL HOME SCREEN  /  DESKTOP CAPTURE',614,389,8,GREEN)
     for y,swatch,name in [(345,colors.HexColor('#FAF9F6'),'Warm white'),(312,colors.HexColor('#1B1E24'),'Ink'),(279,GREEN,'Deep green')]:
-        c.setFillColor(swatch); c.roundRect(614,y,20,20,4,fill=1,stroke=0)
+        c.setFillColor(swatch)
+        if name == 'Warm white': c.setStrokeColor(LINE); c.setLineWidth(.7)
+        else: c.setStrokeColor(swatch)
+        c.roundRect(614,y,20,20,4,fill=1,stroke=1)
         label(name,645,y+4,11,INK,DISPLAY_B)
     para('Instrument Serif headings, Instrument Sans UI and a shared token system for colour, spacing, corners and motion.',614,241,270,11,15,INK)
     chip('150–350 MS MOTION  ·  REDUCED-MOTION AWARE',614,154)
@@ -371,7 +401,7 @@ def presentation_pdf(path):
     label('17 / 17',646,343,34,GREEN,DISPLAY_B); label('domain unit tests pass',646,318,11,INK)
     c.setStrokeColor(colors.HexColor('#C9D9D3')); c.line(646,294,872,294)
     label('MANUAL BROWSER REVIEW',646,269,8,GREEN)
-    para('Full mock booking through confirmation, including declined UPI and retry. Desktop and phone-width checks were reported with no console errors.',646,255,220,10.5,15,INK)
+    para('Full mock booking through confirmation, including declined UPI and retry. Desktop and phone-width layouts were checked; no console errors were observed.',646,255,220,10.5,15,INK)
     chip('NO AUTOMATED BROWSER TESTS YET',646,147,colors.white,GREEN)
     c.showPage()
 
@@ -415,8 +445,8 @@ def presentation_pdf(path):
     c.save()
 
 def main():
-    md_pdf(DOCS/'01-problem-statement-and-research.md',DOCS/'01-problem-statement-and-research.pdf','Task A: Product research and problem identification','Sociotels Product & Technology Fellowship  /  Nafeeza Zakir  /  Updated for prototype v3')
-    md_pdf(DOCS/'03-technical-note.md',DOCS/'03-technical-note.pdf','Tasks E & F: Technical note and future scalability','Sociotels Product & Technology Fellowship  /  Nafeeza Zakir  /  Updated for prototype v3')
+    md_pdf(DOCS/'01-problem-statement-and-research.md',DOCS/'01-problem-statement-and-research.pdf','Task A: Product research and problem identification','Sociotels Product & Technology Fellowship  /  Nafeeza Zakir')
+    md_pdf(DOCS/'03-technical-note.md',DOCS/'03-technical-note.pdf','Tasks E & F: Technical note and future scalability','Sociotels Product & Technology Fellowship  /  Nafeeza Zakir')
     journey_pdf(DOCS/'02-user-journey-map.pdf')
     design_pdf(DOCS/'04-ui-ux-designs.pdf')
     presentation_pdf(DOCS/'05-final-presentation.pdf')

@@ -54,6 +54,8 @@ The UI/UX PDF uses screenshots captured from the running prototype at a phone-wi
 
 A progress stepper, a sticky price summary (a bottom bar on phones) and a 10-minute hold timer run through the room-to-payment flow. Completed steps are links, and going back keeps everything the guest entered.
 
+The eight-stage guest journey includes three discovery screens before checkout; the in-flow stepper covers the remaining five phases: Room, Guest details, Review, Payment and Confirmed.
+
 ## Design system
 
 - **Direction:** quiet and photo-led. Photography carries the colour; the interface is warm white, ink and one accent (deep shutter green `#1E5B4B`). Hairline borders instead of shadows (shadows only on floating layers).

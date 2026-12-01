@@ -14,11 +14,11 @@ Prices are all-in with taxes, show a ₹0 booking-fee line, and optional extras 
 
 The 43 licensed Unsplash photos in `assets/photos/` are representative stock imagery, not photos of the real properties. Reviewer identities are initials. See `ATTRIBUTIONS.md`; replace stock images with property-owned photos before a real launch. The app states that imagery is representative.
 
-The 17 engine unit tests pass. No screen-reader audit or automated browser tests were run. The local server is `python tools/serve.py` and sets no-cache headers. Demo Guide contains the walkthrough, test payment details and reset control. Payments, emails and channel sync remain simulated; map and fonts need internet.
+The 17 engine unit tests pass. No screen-reader audit or automated browser tests were run. Run the prototype locally with `npm start`; the server sets no-cache headers. Demo Guide contains the walkthrough, test payment details and reset control. Payments, emails and channel sync remain simulated; map and fonts need internet.
 
 | | Prototype (submitted) | Proposed production system |
 |---|---|---|
-| Frontend | Plain HTML, CSS and JavaScript, no build step; run with `python tools/serve.py` or another static server | Next.js (React, TypeScript) with Tailwind, installable as a PWA |
+| Frontend | Plain HTML, CSS and JavaScript, no build step; run with `npm start` | Next.js (React, TypeScript) with Tailwind, installable as a PWA |
 | Backend | None. `src/store.js` and `src/api.js` simulate the engine in the browser | API-first backend: **Laravel with a currently supported PHP release**, matching Sociotels' stated PHP preference |
 | Data | Demo catalog in `src/data/catalog.js`, state in browser storage | Managed MySQL or PostgreSQL, Redis for short-lived holds and jobs, object storage for photos |
 | Payments | Simulated checkout (no money, no card data) | Hosted gateway (Razorpay / Cashfree) with webhooks |
@@ -71,8 +71,8 @@ audit_log(id, actor, action, entity, entity_id, at)
 2. **Database-level guard.** `unit_nights` has a primary key on `(unit_id, night)`. If two people try to reserve the same bed-night, the second insert fails inside the transaction, so a double booking is impossible even under a race. (On PostgreSQL an exclusion constraint on a date range does the same.)
 3. **Search** counts free units per room type for the requested range (units minus reserved nights minus active holds) and caches the result for a short time.
 4. **Seat hold.** When the guest continues to details, the chosen units get a 10-minute `hold` in Redis and the database. The prototype shows this countdown. A scheduled job releases expired holds.
-5. **Final check at payment.** The booking transaction re-validates availability and converts holds into `unit_nights`; if a unit was lost, the guest is told before being charged (the prototype demonstrates this path).
-6. **Extensions** run the same check on the *same unit first*, then offer the longest possible stay, then an alternative unit (bed switch), exactly as the Extend tab does.
+5. **Final check at payment.** The simulated payment path checks availability again before creating a booking. In production, the booking transaction must revalidate availability and convert holds into `unit_nights` before charging.
+6. **Extensions** check the same unit first, then offer the longest possible stay, then an alternative unit (bed switch), as shown in the Extend tab.
 
 ## 5. How payment gateway integration would work
 
@@ -134,11 +134,10 @@ audit_log(id, actor, action, entity, entity_id, at)
 2. **WhatsApp-first guest experience.** Booking confirmations, pre-arrival check-in, "extend my stay" and support inside WhatsApp, with handover to staff. Guests and Sociotels already use WhatsApp for enquiries, so this raises conversion and removes repeated manual replies.
 3. **Extended-stay and community layer.** Monthly plans with pro-rated invoicing, co-working passes, event RSVPs and a referral/voucher programme for partners. It deepens loyalty, lifts revenue per guest, and differentiates Sociotels from pure booking marketplaces.
 
-*Next in line:* installable PWA and then a native mobile app; dynamic pricing suggestions; guest ID verification and digital check-in.
+Next in line: installable PWA and then a native mobile app; dynamic pricing suggestions; guest ID verification and digital check-in.
 
 ## 11. Assumptions
 
 - Direct bookings and a channel manager can share one inventory source.
 - The first release targets web and mobile web, not a native app.
-- GST is shown at 12% as a demo placeholder; the current rate for rooms up to ₹7,500 per night is 5% without input tax credit (effective 22 Sep 2025), and rates are configurable per property ([official PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2167151&lang=2&reg=48)). Confirm the applicable tax treatment for each property with a tax professional.
-- Sociotels' settlement model (who collects payments and pays out to properties) is still to be decided.
+- GST is shown at 12% as a demo placeholder; the PIB says rooms up to ₹7,500/night are taxed at 5% without input tax credit from 22 Sep 2025 ([official PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2167151&lang=2&reg=48)). Confirm each property's treatment with a tax professional. Sociotels must also decide who collects guest payments and pays properties.
