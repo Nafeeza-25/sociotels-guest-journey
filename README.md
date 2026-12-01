@@ -37,7 +37,7 @@ The PDFs in `docs/` are rebuilt for the current prototype. The Markdown and HTML
 | E/F — Technical approach and scale | [Technical PDF](docs/03-technical-note.pdf) · [editable source](docs/03-technical-note.md) |
 | Final presentation | [Presentation PDF](docs/05-final-presentation.pdf) |
 
-The UI/UX PDF uses screenshots captured from the running prototype at a phone-width viewport. The original older captures remain in `docs/screens/`; current captures are in `docs/screens/current/`. The source code is local and has not been pushed to GitHub; there is no live deployment link yet.
+The UI/UX PDF uses screenshots captured from the running prototype at a phone-width viewport. The original older captures remain in `docs/screens/`; current captures are in `docs/screens/current/`. The source code is available on [GitHub](https://github.com/Nafeeza-25/sociotels-guest-journey). There is no live deployment link yet.
 
 ## The booking flow
 
@@ -109,11 +109,11 @@ npm test                  # 17 domain tests; no project dependencies
 
 | Item | Disclosure |
 |---|---|
-| **Tools** | Claude Code, web research and browser-based review; the supplied research pack also includes Grok- and Consensus-generated material |
-| **Used for** | Drafting and redesigning code and UI, research synthesis, photo processing, unit tests and browser-based bug-finding |
-| **Extent** | Substantial. AI assistance contributed to early implementation and research drafts. I chose the calmer photo-led direction, reviewed the resulting changes, tested the booking flow and selected fixes. I will distinguish my own decisions and testing from AI-generated drafts, and I am still studying parts of the implementation so I can explain them accurately. |
-
-**Before submitting:** confirm the AI tool list, assistance extent and contribution wording above match the tools you used and the work you personally completed.
+| **Claude** | Explored the guest journey and product requirements, compared design and implementation approaches, and supported research and drafting. |
+| **Antigravity** | Helped explore and shape the visual interface and interaction ideas through rapid prototyping and review. |
+| **Codex** | Worked with the project files to implement and refine features, investigate issues, update project documentation, and prepare the repository for GitHub. |
+| **My role** | Set the assessment goals and product direction, chose which ideas to keep, reviewed and integrated the work, and ran the project and its checks. The experience, decisions and final sign-off are mine. |
+| **Extent** | AI tools contributed substantially across research, design exploration and implementation. I reviewed the output and made the product choices; I am continuing to build my understanding of the code so I can explain the implementation clearly. |
 
 ### My contribution
 
