@@ -26,18 +26,18 @@ The **Demo guide** button (top right) lists the walkthrough, test codes and a re
 
 ## Assessment files
 
-The PDFs in `docs/` are rebuilt for the current prototype. The Markdown and HTML files are their editable sources.
+This public repository contains the source code, editable documents and live prototype. The assessment PDFs are provided in the separate shared submission folder.
 
-| Task | Deliverable |
+| Task | In this repository |
 |---|---|
-| A — Research and problem | [Research PDF](docs/01-problem-statement-and-research.pdf) · [editable source](docs/01-problem-statement-and-research.md) |
-| B — Guest journey | [Journey map PDF](docs/02-user-journey-map.pdf) · [editable map](docs/journey-map.html) |
-| C — UI/UX | [Live prototype screen captures PDF](docs/04-ui-ux-designs.pdf) |
+| A — Research and problem | [Editable source](docs/01-problem-statement-and-research.md) |
+| B — Guest journey | [Editable map](docs/journey-map.html) |
+| C — UI/UX | Implemented in the [live prototype](https://nafeeza-25.github.io/sociotels-guest-journey/) · screen capture pack is in the shared submission folder |
 | D — Functional prototype | Run locally using the instructions above; all property, availability and payment data are simulated |
-| E/F — Technical approach and scale | [Technical PDF](docs/03-technical-note.pdf) · [editable source](docs/03-technical-note.md) |
-| Final presentation | [Presentation PDF](docs/05-final-presentation.pdf) |
+| E/F — Technical approach and scale | [Editable source](docs/03-technical-note.md) |
+| Final presentation | PDF in the shared submission folder |
 
-The UI/UX PDF uses screenshots captured from the running prototype at a phone-width viewport. The source code is on [GitHub](https://github.com/Nafeeza-25/sociotels-guest-journey), and the live prototype is on [GitHub Pages](https://nafeeza-25.github.io/sociotels-guest-journey/).
+The UI/UX pack uses screenshots captured from the running prototype at a phone-width viewport. The source code is on [GitHub](https://github.com/Nafeeza-25/sociotels-guest-journey), and the live prototype is on [GitHub Pages](https://nafeeza-25.github.io/sociotels-guest-journey/).
 
 ## The booking flow
 

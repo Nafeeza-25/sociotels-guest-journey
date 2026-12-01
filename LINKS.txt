@@ -4,12 +4,15 @@ GitHub repository: https://github.com/Nafeeza-25/sociotels-guest-journey
 Live prototype: https://nafeeza-25.github.io/sociotels-guest-journey/
 
 Deliverables
-- Task A — Research and problem identification: docs/01-problem-statement-and-research.pdf
-- Task B — Guest journey map: docs/02-user-journey-map.pdf
-- Task C — UI/UX designs: docs/04-ui-ux-designs.pdf
+- Task A — Research and problem identification: docs/01-problem-statement-and-research.md
+- Task B — Guest journey map: docs/journey-map.html
+- Task C — UI/UX designs: live prototype; screen capture PDF in the shared submission folder
 - Task D — Functional prototype: GitHub Pages link above (demo only)
-- Tasks E/F — Technical note and future scalability: docs/03-technical-note.pdf
-- Final presentation: docs/05-final-presentation.pdf
+- Source code: GitHub repository above
+- Tasks E/F — Technical note and future scalability: docs/03-technical-note.md
+- Final presentation: PDF in the shared submission folder
+
+The five assessment PDFs are provided through the shared submission folder and are not stored in this repository.
 
 Assumptions and limits
 - The prototype uses simulated property, availability, booking and payment data. No real payment is taken.
