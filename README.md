@@ -117,4 +117,4 @@ npm test                  # 17 domain tests; no project dependencies
 
 **What I did myself:** I chose the calmer, photo-led design direction and made total-price transparency a core product decision. I chose the booking flow and features, added occupancy, meal-plan and rate-plan rules, tested the booking journey in the browser at desktop and 393 px phone widths, ran the 17 domain tests, and reviewed and revised AI-generated work.
 
-**What I can explain:** The eight-step booking flow, total-price calculation, and the product decisions described above. **Reviewing before Stage 2:** the implementation details in `src/domain/pricing.js`, `src/domain/occupancy.js`, `src/domain/inventory.js`, and `src/store.js`; I will distinguish my product understanding from code I have not yet studied closely.
+**What I can explain:** The eight-step booking flow, total-price calculation, and the product decisions described above.
