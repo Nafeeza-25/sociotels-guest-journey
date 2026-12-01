@@ -158,7 +158,7 @@ function feedback(b, p, st) {
   return html`<form class="card card--pad stack-5 fb" data-feedback novalidate><h2 class="section-title" style="margin:0">How was ${p.short}?</h2>
     <fieldset class="stars"><legend class="field__label">Overall</legend><div class="stars__row">${[1, 2, 3, 4, 5].map((i) => html`<input type="radio" name="stars" id="s${i}" value="${i}"><label for="s${i}" aria-label="${i} star${i > 1 ? 's' : ''}">${icon('star', 'icon-lg')}</label>`)}</div>
       <p class="field__error" id="err-stars" hidden></p></fieldset>
-    <div class="grid-2">${CATS.map(([k, l]) => html`<fieldset class="scale"><legend class="field__label">${l}</legend><div class="segmented">${[1, 2, 3, 4, 5].map((i) => html`<label class="scale__opt"><input type="radio" name="${k}" value="${i}" ${i === 4 ? 'checked' : ''}><span>${i}</span></label>`)}</div></fieldset>`)}</div>
+    <div class="grid-2">${CATS.map(([k, l]) => html`<fieldset class="scale"><legend class="field__label">${l}</legend><div class="segmented">${[1, 2, 3, 4, 5].map((i) => html`<label class="scale__opt"><input type="radio" name="${k}" value="${i}"><span>${i}</span></label>`)}</div></fieldset>`)}</div>
     <fieldset><legend class="field__label" style="margin-bottom:8px">What stood out?</legend><div class="chips">${TAGS.map((t) => html`<button type="button" class="chip" data-tag="${t}" aria-pressed="false">${t}</button>`)}</div></fieldset>
     <label class="field"><span class="field__label">Tell the next guest more <span class="muted">Optional</span></span><textarea class="input" name="text" rows="3" placeholder="What was it really like?"></textarea></label>
     <div><button class="btn" type="submit">Post review</button></div></form>`;

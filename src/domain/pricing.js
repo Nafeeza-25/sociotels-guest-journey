@@ -5,11 +5,11 @@
  * Demo rules (placeholders a property owner would configure):
  *   - Weekly rate:  7+ nights  → 8% off the room charge
  *   - Monthly rate: 28+ nights → 20% off the room charge
- *   - GST: 12% demo placeholder; production tax rules must be configured and verified per property.
+ *   - GST: 5% illustrative demo assumption; production tax rules must be configured and verified per property.
  *   - Optional 30% deposit, balance at check-in
  */
 
-export const TAX_RATE = 0.12;
+export const TAX_RATE = 0.05;
 export const DEPOSIT_RATE = 0.3;
 export const TIERS = [
   { min: 28, pct: 20, label: 'Monthly rate' },

@@ -5,7 +5,7 @@ Practical assessment for the **Sociotels Product & Technology Fellowship**
 
 A working prototype of the whole guest journey: **search → results → property → room → guest details → review → payment (simulated) → confirmation → message the house → extend → feedback**, plus a host console showing the same data from the owner's side.
 
-> **Demo data.** *Natura Backpackers Community Hostel* is Sociotels' real first property, used by name only. The other five properties, and all prices, availability, reviews, events, payments and replies, are invented and simulated. Photos are representative stock photos (Unsplash), not photos of the real properties. No real payment is taken and nothing leaves the browser.
+> **Demo data.** *Natura Backpackers Community Hostel* is Sociotels' real first property, used by name only. The other five properties, and all prices, availability, reviews, events, payments and replies, are invented and simulated. Photos are representative stock photos (Unsplash), not photos of the real properties. Payments are simulated, and booking data stays in this browser. The page requests map tiles from OpenStreetMap and fonts from Google Fonts.
 
 ## Who it is for
 
@@ -99,7 +99,7 @@ npm test                  # 18 domain tests; no project dependencies
 ## Assumptions and limitations
 
 - Availability for other guests is generated from a seed; bookings you make really block beds (stored in your browser).
-- The prototype's 12% GST line is a demo placeholder, not a current-rate claim. For accommodation at or below ₹7,500 per unit per day, the current rate is 5% without input tax credit (effective 22 Sep 2025); confirm each property's treatment before launch ([official PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2167151&lang=2&reg=48)). Production tax rules must be configured per property. Long-stay discounts (8% weekly, 20% monthly), the non-refundable discount (10%), breakfast price and 48-hour cancellation window are also placeholders.
+- The demo calculator applies 5% as an illustrative tax assumption. PIB states that eligible accommodation valued at or below ₹7,500 per unit per day is taxed at 5%, effective 22 Sep 2025 ([official PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2167151&lang=2&reg=48)). The prototype does not determine tax eligibility for a property; configure and confirm its treatment before launch. Long-stay discounts (8% weekly, 20% monthly), the non-refundable discount (10%), breakfast price and 48-hour cancellation window are also placeholders.
 - Payments, emails, WhatsApp, channel sync and staff replies are simulated; the house assistant is rule-based.
 - Map and fonts load from OpenStreetMap and Google Fonts; everything else works offline.
 - The complete mock booking path was browser-tested through confirmation, including a declined UPI attempt and a successful retry. Layout checks covered desktop, 393 px phone and 768 px tablet widths; the main routes had no page-level horizontal overflow. A follow-up desktop check found no overflow or console errors, and the page transition settled cleanly. The engine has 18 unit tests. There are no automated browser tests or screen-reader audit yet. The host calendar and property tabs scroll within their own containers on narrow screens.

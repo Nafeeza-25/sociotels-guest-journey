@@ -140,4 +140,4 @@ Next in line: installable PWA and then a native mobile app; dynamic pricing sugg
 
 - Direct bookings and a channel manager can share one inventory source.
 - The first release targets web and mobile web, not a native app.
-- The prototype's 12% GST line is a demo placeholder, not a current-rate claim. For accommodation at or below ₹7,500 per unit per day, the current rate is 5% without input tax credit; it took effect 22 Sep 2025 ([official PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2167151&lang=2&reg=48)). Confirm each property's GST treatment and payment ownership before launch.
+- The demo calculator applies 5% as an illustrative tax assumption. PIB states that eligible accommodation valued at or below ₹7,500 per unit per day is taxed at 5%, effective 22 Sep 2025 ([official PIB release](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2167151&lang=2&reg=48)). The prototype does not determine property eligibility or tax treatment; confirm each property's setup and payment ownership before launch.

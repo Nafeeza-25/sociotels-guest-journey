@@ -13,7 +13,7 @@ Deliverables
 
 Assumptions and limits
 - The prototype uses simulated property, availability, booking and payment data. No real payment is taken.
-- GST is shown at 12% as a demo placeholder. The technical note and README describe the current rate assumption and cite the official government release.
+- The demo calculator applies 5% as an illustrative tax assumption; the README and technical note explain the eligible accommodation rate and property-specific limits.
 - The UI includes representative licensed Unsplash photographs; it is not a live Sociotels booking service.
 
 Suggested GitHub repository description:

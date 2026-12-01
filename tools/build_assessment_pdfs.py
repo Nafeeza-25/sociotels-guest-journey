@@ -231,13 +231,13 @@ def design_pdf(path):
       ('Property','Gallery, representative-photo disclosure, rooms, amenities, policies and reviews.','Natura is named as the real Sociotels property; its displayed photos remain representative stock.','03-property.png'),
       ('Room and bed','Choose a room type and an exact available bed; meals and rate terms follow below.','The selected bunk is highlighted. Occupancy, meal plans and cancellation choices are handled in this live flow.','04-room.png'),
       ('Guest details','Enter the lead guest, contact, arrival details and optional requests.','The capture uses fictional demo contact details. Optional extras remain unselected.','05-guest.png'),
-      ('Review','See the itemised total, booking fee, payment timing and dated cancellation terms.','The captured “GST (12%, demo)” is a placeholder. Current rate for eligible accommodation ≤₹7,500/unit/day: 5% without ITC.','06-review.png'),
+      ('Review','See the itemised total, booking fee, payment timing and dated cancellation terms.','This illustrative Hampi quote uses the 5% demo tax assumption. PIB states eligible accommodation at or below ₹7,500 per unit per day is taxed at 5%; confirm each property’s setup before launch.','06-review.png'),
       ('Payment','Choose UPI, card or net banking; this capture shows a declined UPI payment.','The mock checkout says no money was taken and offers a retry or another method.','07-payment-declined.png'),
       ('Confirmation','Review the booking reference, selected bed, dates, paid amount and next steps.','This is the completed mock booking; payment and confirmation messaging are simulated.','08-confirmation.png'),
       ('My trips','Find upcoming stays and open a booking to manage it.','The live Trips list shows seeded and newly created demo bookings.','09-trips.png'),
       ('Messages','Read and reply to a property conversation on the booking.','This thread is seeded demo content; messaging and WhatsApp handoff are simulated.','10-messages.png'),
       ('Extend','Request extra nights on the current room or consider alternatives.','The screenshot shows a two-night quote; availability is checked again before any extension.','11-extend.png'),
-      ('Feedback','Rate a completed stay and optionally share a review.','This is the empty feedback form on a completed demo booking; no review was submitted.','12-feedback.png'),
+      ('Feedback','Rate a completed stay and optionally share a review.','Overall and category ratings are unselected. An overall rating is required before a review can be posted.','12-feedback.png'),
       ('Host dashboard','Review occupancy, arrivals, bed inventory and guest messages.','The owner view is a concept screen with simulated inventory and demo bookings.','13-host.png'),
     ]
     c.setFillColor(BG); c.rect(0,0,w,h,fill=1,stroke=0)
@@ -365,14 +365,14 @@ def presentation_pdf(path):
 
     # 5. Price clarity
     shell(5,'04  /  Trust','The total stays visible as the guest decides')
-    box(58,102,240,315,colors.white,LINE,16)
-    screen_image('06-review.png',74,107,208,305,crop=(0,60,378,665))
+    box(58,102,240,333,colors.white,LINE,16)
+    screen_image('06-review.png',74,107,208,323,crop=(0,60,378,710))
     label('DETAIL FROM LIVE MOBILE SCREEN',70,83,7,GREEN)
     label('Actual review price and payment choices',330,389,15,INK,DISPLAY_B)
     y=350
-    for text in ['Room: ₹650 x 1 bed x 3 nights = ₹1,950 before tax.','GST (12%, demo placeholder): ₹234.','Booking fee: ₹0.','All-in total: ₹2,184.','Pay 30% now is offered as an alternative.']:
+    for text in ['Hampi bed: ₹480 x 1 bed x 3 nights = ₹1,440 before tax.','GST (5%, demo assumption): ₹72.','Booking fee: ₹0.','All-in total: ₹1,512.','Pay 30% now is offered as an alternative.']:
         y-=bullet(text,332,y,555,11.5)+15
-    para('The 12% figure is a demo placeholder, not a current-rate claim. Accommodation at or below ₹7,500/unit/day is currently taxed at 5% without ITC. Amounts and property data are simulated.',332,115,540,9,12,MUTED)
+    para('The demo applies 5% as an illustrative assumption. PIB states eligible accommodation at or below ₹7,500 per unit per day is taxed at 5%; confirm each property’s treatment before launch. Amounts and property data are simulated.',332,115,540,9,12,MUTED)
     c.showPage()
 
     # 6. Visual language
