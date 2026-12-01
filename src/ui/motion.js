@@ -23,15 +23,15 @@ export function reveal(els, { y = 8, delay = 0, stagger = 0.035 } = {}) {
 }
 
 /** Popovers, dialogs, toasts: quick scale/fade in. */
-export function popIn(el, { y = 6, scale = 0.98 } = {}) {
+export function popIn(el, { x = 0, y = 6, scale = 0.98 } = {}) {
   if (!el || reduced()) return;
-  M.animate(el, { opacity: [0, 1], y: [y, 0], scale: [scale, 1] }, { duration: 0.2, ease: EASE });
+  M.animate(el, { opacity: [0, 1], x: [x, 0], y: [y, 0], scale: [scale, 1] }, { duration: 0.24, ease: EASE });
 }
 
-export function popOut(el, done) {
+export function popOut(el, done, { x = 0 } = {}) {
   if (!el) return done && done();
   if (reduced()) { done && done(); return; }
-  M.animate(el, { opacity: [1, 0], y: [0, 4] }, { duration: 0.15, ease: EASE }).then(() => done && done());
+  M.animate(el, { opacity: [1, 0], x: [0, x], y: [0, 4] }, { duration: 0.18, ease: EASE }).then(() => done && done());
 }
 
 /** Small confirmation pulse on something that just changed (e.g. a price). */

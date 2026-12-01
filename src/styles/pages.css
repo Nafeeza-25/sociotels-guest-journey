@@ -12,10 +12,10 @@
 
 /* Clear the old page before the new copy appears; simultaneous text crossfades
    can make headings and labels look doubled during route changes. */
-@keyframes page-copy-out { to { opacity: 0; transform: translateY(-2px); } }
-@keyframes page-copy-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-::view-transition-old(root) { animation: page-copy-out 90ms ease-out both; }
-::view-transition-new(root) { animation: page-copy-in 150ms var(--ease) 90ms both; }
+@keyframes page-copy-out { to { opacity: 0; transform: translateY(-4px) scale(.997); } }
+@keyframes page-copy-in { from { opacity: 0; transform: translateY(10px) scale(.997); } to { opacity: 1; transform: translateY(0) scale(1); } }
+::view-transition-old(root) { animation: page-copy-out 120ms ease-in both; }
+::view-transition-new(root) { animation: page-copy-in 260ms var(--ease) 80ms both; }
 /* Photos morph between result cards and property details. */
 ::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: var(--ease); }
 .header { view-transition-name: header; }
@@ -132,8 +132,8 @@
 .results { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
 @media (max-width: 1000px) { .results-layout { grid-template-columns: 1fr; } .filters-col { display: none; } }
 
-.rcard { display: grid; grid-template-columns: 300px 1fr; gap: var(--s-5); padding: var(--s-3); background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--r-card) + 4px); transition: border-color var(--d-2), box-shadow var(--d-2); }
-.rcard:hover { border-color: var(--line-2); box-shadow: 0 8px 24px -16px rgba(27,30,36,.25); }
+.rcard { display: grid; grid-template-columns: 300px 1fr; gap: var(--s-5); padding: var(--s-3); background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--r-card) + 4px); transition: border-color var(--d-2), box-shadow var(--d-2), transform var(--d-2) var(--ease); }
+.rcard:hover { border-color: var(--line-2); box-shadow: 0 10px 28px -16px rgba(27,30,36,.3); transform: translateY(-2px); }
 .rcard:hover .ph img { transform: scale(1.03); }
 .rcard.is-out { opacity: .65; }
 .rcard__media { position: relative; display: block; }

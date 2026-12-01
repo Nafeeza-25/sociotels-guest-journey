@@ -99,6 +99,7 @@ function renderPage(route, ctx) {
   paint(route, ctx, body);
   const main = $('#main');
   try { cleanup = (route.page.mount && route.page.mount(main, ctx)) || null; } catch (err) { console.error(err); }
+  reveal(main.querySelectorAll('[data-reveal]'));
   document.title = (route.page.title ? route.page.title(ctx) + ' · ' : '') + 'Sociotels';
   return main;
 }
@@ -132,7 +133,7 @@ function render(inPlace) {
     transition(() => { if (token === renderToken) { paint(route, ctx, route.page.skeleton(ctx)); window.scrollTo(0, 0); } })
       .then(() => {
         if (token !== renderToken) return;
-        skelTimer = setTimeout(() => { if (token !== renderToken) return; const main = renderPage(route, ctx); reveal(main.querySelectorAll('[data-reveal]')); finish(main); }, SKELETON_MS);
+        skelTimer = setTimeout(() => { if (token !== renderToken) return; const main = renderPage(route, ctx); finish(main); }, SKELETON_MS);
       });
   } else {
     transition(() => { if (token === renderToken) { const main = renderPage(route, ctx); finish(main); } });

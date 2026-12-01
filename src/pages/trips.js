@@ -6,7 +6,6 @@ import { html, $ } from '../core/html.js';
 import { icon } from '../ui/icons.js';
 import { photo } from '../ui/photo.js';
 import { tripCard, empty } from '../ui/components.js';
-import { reveal } from '../ui/motion.js';
 import { state, TODAY } from '../store.js';
 import { getProperty, getRoom } from '../data/catalog.js';
 import { inventory, findBooking } from '../api.js';
@@ -66,7 +65,6 @@ export function render({ query }) {
 }
 
 export function mount(root, { go }) {
-  reveal(root.querySelectorAll('[data-reveal]'));
   const form = $('[data-lookup]', root);
   if (!form) return;
   form.addEventListener('submit', (e) => {

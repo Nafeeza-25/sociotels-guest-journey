@@ -18,7 +18,7 @@ export function render() {
   <section class="hero">
     <div class="hero__media">${photo('v-shore', { ratio: 'wide', sizes: '100vw', eager: true, alt: 'Palm trees along the shore below the cliffs at Varkala, Kerala' })}</div>
     <div class="container hero__in">
-      <div class="hero__copy">
+      <div class="hero__copy" data-reveal>
         <h1 class="display hero__title">Come for three nights.<br>Stay for the people.</h1>
         <p class="hero__lede">Six community stays across India. Pick your exact bed, see the full price upfront, and extend in one tap.</p>
       </div>
@@ -26,13 +26,13 @@ export function render() {
     </div>
   </section>
 
-  <section class="container band">
+  <section class="container band" data-reveal>
     <div class="band__head"><h2>Where to next</h2><a class="link link--plain" href="#/stays">All stays</a></div>
     <div class="dests">${PROPERTIES.map((p) => html`<a class="dest" href="#/stays?dest=${encodeURIComponent(p.city)}">
       ${photo(p.dest, { ratio: '1x1', sizes: '(max-width: 640px) 45vw, 180px' })}<span class="dest__name">${p.city}</span><span class="dest__sub">${p.region}</span></a>`)}</div>
   </section>
 
-  <section class="container band">
+  <section class="container band" data-reveal>
     <div class="values">
       ${[
         ['card', 'One price, all in', 'The price you see on the first screen includes every tax. No booking or convenience fee, ever.'],
@@ -42,7 +42,7 @@ export function render() {
     </div>
   </section>
 
-  <section class="container band">
+  <section class="container band" data-reveal>
     <div class="calc card">
       <div class="calc__copy"><h2>Staying longer costs less</h2><p class="muted">Prices drop automatically at 7 and 28 nights. Drag to see a bed at ${getProperty('natura').short}.</p></div>
       <div class="calc__ui">

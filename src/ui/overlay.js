@@ -35,7 +35,8 @@ export function openDialog(content, { label = 'Dialog', wide = false, full = fal
   back.addEventListener('keydown', trapFocus);
   document.body.appendChild(back);
   document.body.classList.add('no-scroll');
-  popIn(back.firstElementChild, { y: side ? 0 : 12 });
+  popIn(back, { y: 0, scale: 1 });
+  popIn(back.firstElementChild, { x: side ? 24 : 0, y: side ? 0 : 12, scale: side ? 1 : 0.98 });
   const first = back.querySelector('[autofocus]') || back.querySelector('.dlg h2') || back.querySelector('button');
   if (first) { if (!first.matches('button, input, select, textarea, a')) first.setAttribute('tabindex', '-1'); first.focus({ preventScroll: true }); }
   return back;
@@ -50,7 +51,7 @@ export function closeDialog(immediate = false) {
     if (d._onClose) d._onClose();
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   };
-  if (immediate) finish(); else popOut(d.firstElementChild, finish);
+  if (immediate) finish(); else popOut(d.firstElementChild, finish, { x: d.classList.contains('is-side') ? 14 : 0 });
 }
 
 function trapFocus(e) {
