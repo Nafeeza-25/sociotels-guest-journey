@@ -113,7 +113,7 @@ npm test                  # 18 domain tests; no project dependencies
 | **Claude Code** | Helped create and refine the app's first code and UI drafts, tests, and assessment text. |
 | **OpenAI Codex** | Helped refine the prototype, implement motion and transitions, update project documentation, and prepare the source repository. |
 | **Google Antigravity** | Helped review the interface and guest journey in a browser. |
-| **Grok and Microthinker** | Helped generate research leads and draft synthesis; cited sources were used to support research claims. |
+| **Grok and MicroThinker** | Helped generate research leads and draft synthesis; cited sources were used to support research claims. |
 
 **Extent:** Substantial. AI tools wrote much of the first-draft code, UI and research text.
 
