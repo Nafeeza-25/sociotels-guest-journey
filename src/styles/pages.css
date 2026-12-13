@@ -86,7 +86,7 @@
 .sb--stacked { grid-template-columns: 1fr 1fr; box-shadow: none; padding: 0; border: 1px solid var(--line-2); border-radius: var(--r-ctl); gap: 0; }
 .sb--stacked .sb__field { padding: 10px 14px; border-radius: 0; }
 .sb--stacked .sb__go { grid-column: 1 / -1; margin: 0; border-radius: 0 0 9px 9px; }
-.sb--stacked .sb__pop { left: 0; right: auto; }
+.sb--stacked .sb__pop { left: auto; right: 0; }
 @media (max-width: 860px) {
   .sb { grid-template-columns: 1fr 1fr; padding: 6px; }
   .sb__where { grid-column: 1 / -1; }
